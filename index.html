@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robert Wienroeder</title>
+<meta name="description" content="Robert Wienroeder (Wienröder): machine learning for music, groundwater forecasting, jazz piano and composition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='2' y='10' width='5' height='2' fill='%23f3efe8'/%3E%3Crect x='6' y='6' width='5' height='2' fill='%23d2323f'/%3E%3Crect x='10' y='3' width='4' height='2' fill='%23f3efe8'/%3E%3C/svg%3E">
+<style>
+/* VOICE: plain, first person, a researcher who is also a musician
+   IDEA: a grand piano: black lacquer, ivory keys, one strip of red felt
+   PICTURE: a playable piano roll, a famous melody moved along the jazz axis
+   COLOUR AND TYPE: pure black, ivory text and notes, felt red for the one accent; Archivo, condensed for titles
+   LAYOUT: black throughout, sections divided by hairlines */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#f3efe8;--mute:#9d978d;--line:#2a2a2a;--field:#000;--hot:#d2323f;--link:#f3efe8;--soft:#000;--tile:#121212}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html[data-lang=en] body [lang=de],html[data-lang=de] body [lang=en]{display:none}
+.band{padding:clamp(36px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;font-stretch:68%;margin:0 0 28px;text-wrap:balance}
+h3{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:750;font-stretch:75%;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--link);text-underline-offset:3px;text-decoration-color:var(--hot)}
+.meta{color:var(--mute);font-size:15px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:#000;color:var(--ink);padding-top:18px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:12px 0;font-weight:550}.nav a:hover{text-decoration:underline}
+.nav .sp{flex:1}
+.lang{font:inherit;font-weight:650;color:var(--ink);background:none;border:1.5px solid #f3efe866;border-radius:99px;padding:0 18px;min-height:44px;cursor:pointer}
+h1{font-size:clamp(46px,10.5vw,124px);line-height:.92;font-weight:850;font-stretch:62%;margin:clamp(22px,4vw,48px) 0 16px;letter-spacing:-.01em}
+.lede{font-size:clamp(18px,2.1vw,23px);line-height:1.4;max-width:none;margin-bottom:clamp(22px,3vw,36px)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(22px,3vw,36px)}
+.hd .lede{margin-bottom:0}.hd img{display:block;width:clamp(150px,19vw,240px);height:auto;border-radius:6px}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.hd img{order:-1;width:112px;margin-top:18px}.hd h1{margin-top:14px}}
+.rt{font-size:clamp(18px,2vw,22px);font-weight:650;margin:0 0 12px;max-width:none}
+.roll{position:relative;height:clamp(180px,32vh,300px);background:#0c0c0c;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.roll svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px;align-items:center}
+.ctl button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #f3efe866;background:none;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.ctl .play{background:var(--hot);border-color:var(--hot);color:#fff;min-width:104px}
+.cover .cap{font-size:15px;color:var(--mute);max-width:78ch;margin:0}
+</style>
+<header class="band cover" id="top">
+ <div class="in">
+  <nav class="nav" aria-label="Main">
+   <a href="#research"><span lang="en">Research</span><span lang="de">Forschung</span></a>
+   <a href="#music"><span lang="en">Music</span><span lang="de">Musik</span></a>
+   <a href="#about"><span lang="en">About</span><span lang="de">Über mich</span></a>
+   <a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
+   <span class="sp"></span>
+   <button class="lang" id="lang" type="button" aria-label="Switch language / Sprache wechseln"><span lang="en">Deutsch</span><span lang="de">English</span></button>
+  </nav>
+  <div class="hd">
+   <div>
+  <h1><span lang="en">Robert Wienroeder</span><span lang="de">Robert Wienröder</span></h1>
+  <p class="lede"><span lang="en">I work on machine learning and music.<br>I'm also a jazz pianist and composer.</span><span lang="de">Ich arbeite an Machine Learning und Musik.<br>Außerdem bin ich Jazzpianist und Komponist.</span></p>
+   </div>
+   <img src="img/robert.jpg" width="640" height="640" alt="Robert Wienröder">
+  </div>
+  <p class="rt"><span lang="en">My latest project: hear Beethoven's "Ode to Joy" get more jazzy, more classical, or more bluesy.</span><span lang="de">Mein neuestes Projekt: Hör dir an, wie Beethovens „Ode an die Freude“ jazziger, klassischer oder bluesiger wird.</span></p>
+  <div class="roll"><svg id="roll" viewBox="0 0 16 14" preserveAspectRatio="none" role="img" aria-label="Piano roll of the selected melody"></svg></div>
+  <div class="ctl" id="ctl">
+   <button class="play" id="play" type="button"><span lang="en">Play</span><span lang="de">Abspielen</span></button>
+   <button type="button" data-k="orig" aria-pressed="true">Original</button>
+   <button type="button" data-k="p3" aria-pressed="false"><span lang="en">More jazzy</span><span lang="de">Jazziger</span></button>
+   <button type="button" data-k="m3" aria-pressed="false"><span lang="en">More classical</span><span lang="de">Klassischer</span></button>
+   <button type="button" data-k="blues" aria-pressed="false"><span lang="en">More bluesy</span><span lang="de">Bluesiger</span></button>
+  </div>
+  <p class="cap"><span lang="en">One voice, no harmony, no swing: just the notes my model outputs. Red notes are outside the scale. Piano sound and click are only there for playback.</span><span lang="de">Eine Stimme, keine Harmonie, kein Swing: nur die Noten, die mein Modell ausgibt. Rote Noten liegen außerhalb der Tonleiter. Klavierklang und Klick sind nur fürs Abspielen da.</span></p>
+ </div>
+</header>
+
+<main>
+<style>
+.proj{padding:34px 0;border-top:1px solid var(--ink)}
+.sum{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:60ch}
+.more{margin-top:18px}
+.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border:1.5px solid #f3efe866;border-radius:50%;font-size:17px;line-height:1}
+.more[open] summary::before{content:"−"}
+.det{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);padding-top:14px}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+.proj ul{margin:0;padding:0;list-style:none}.proj li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}.proj li:first-child{border-top:0;padding-top:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#000;text-decoration:none;font-weight:600;font-size:15px}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid #f3efe866}
+.also{border-top:1px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px clamp(28px,5vw,72px)}
+.also h4{margin:0 0 4px;font-size:19px;font-weight:700;font-stretch:85%}
+
+</style>
+<section class="band" id="research">
+ <div class="in">
+  <h2><span lang="en">Research</span><span lang="de">Forschung</span></h2>
+
+  <article class="proj">
+   <h3>Can Notes Alone Be Jazzy?</h3>
+    <p class="meta"><span lang="en">ISMIR 2026, Late-Breaking Demo. Single author.</span><span lang="de">ISMIR 2026, Late-Breaking Demo. Alleinautor.</span></p>
+    <p class="sum"><span lang="en">A melody model with a learned jazz axis: move a melody along it and it gets more or less jazzy. It is the model behind the demo at the top.</span><span lang="de">Ein Melodie-Modell mit gelernter Jazz-Achse: Verschiebt man eine Melodie entlang der Achse, wird sie mehr oder weniger jazzig. Es ist das Modell hinter der Demo oben.</span></p>
+    <div class="links">
+     <a class="btn" href="https://github.com/row56/cannotesalonebejazzy/blob/main/Wienroeder_CanNotesAloneBeJazzy.pdf">Paper (PDF)</a>
+     <a class="btn alt" href="https://row56.github.io/cannotesalonebejazzy/"><span lang="en">All audio examples</span><span lang="de">Alle Hörbeispiele</span></a>
+     <a class="btn alt" href="https://github.com/row56/cannotesalonebejazzy">Code</a>
+    </div>
+    <details class="more">
+     <summary><span lang="en">More details</span><span lang="de">Mehr Details</span></summary>
+     <div class="det">
+      <div>
+    <p><span lang="en">A melodic VAE trained on jazz and classical melodies: monophonic, 16th grid, no harmony, no swing, no sound. After training I take the difference between the jazz and classical centroids in the latent space and use it as a jazz axis. Moving a melody along that axis and decoding it makes it more or less jazzy.</span><span lang="de">Ein melodischer VAE, trainiert auf Jazz- und Klassikmelodien: einstimmig, Sechzehntelraster, keine Harmonie, kein Swing, kein Klang. Nach dem Training nehme ich die Differenz zwischen Jazz- und Klassik-Zentroid im latenten Raum als Jazz-Achse. Verschiebt man eine Melodie entlang der Achse und dekodiert sie, wird sie mehr oder weniger jazzig.</span></p>
+    <p><span lang="en">The first model separated jazz and classical at AUC 0.99, but it was mostly separating transcribed performances from sheet music. So the final model is trained on both formats for both genres, and the test sets cover both genres in both formats.</span><span lang="de">Das erste Modell trennte Jazz und Klassik mit AUC 0,99, aber eigentlich trennte es transkribierte Aufnahmen von Notentext. Das finale Modell ist deshalb für beide Genres auf beiden Formaten trainiert, und die Testsets decken beide Genres in beiden Formaten ab.</span></p>
+      </div>
+   <ul>
+    <li><span lang="en">All held-out jazz sets land on the jazz side, in both formats (AUC against classical 0.78 to 0.94).</span><span lang="de">Alle zurückgehaltenen Jazz-Sets landen auf der Jazz-Seite, in beiden Formaten (AUC gegen Klassik 0,78 bis 0,94).</span></li>
+    <li><span lang="en">20 melodies moved from −3 to +3 SD: syncopation goes from 0.53 to 0.71, out-of-scale notes from 2.2% to 5.1%, density stays about the same.</span><span lang="de">20 Melodien von −3 auf +3 SD verschoben: Synkopierung von 0,53 auf 0,71, leiterfremde Töne von 2,2&nbsp;% auf 5,1&nbsp;%, Dichte bleibt etwa gleich.</span></li>
+    <li><span lang="en">Blind pilot: I picked the jazzier clip in 17 of 18 pairs. I built the model, so it's only a pilot. A listening study with 20 people is in preparation.</span><span lang="de">Blinder Pilottest: Ich habe in 17 von 18 Paaren den jazzigeren Clip erkannt. Ich habe das Modell gebaut, also ist es nur ein Pilot. Eine Hörstudie mit 20 Leuten ist in Vorbereitung.</span></li>
+    <li><span lang="en">Syncopation alone separates the genres almost as well (AUC 0.855 vs 0.894). But a descriptor can't move and decode melodies, the model can.</span><span lang="de">Synkopierung allein trennt die Genres fast genauso gut (AUC 0,855 gegenüber 0,894). Aber ein Deskriptor kann keine Melodien verschieben und dekodieren, das Modell schon.</span></li>
+   </ul>
+     </div>
+    </details>
+  </article>
+
+  <article class="proj">
+   <h3>GIST: Groundwater Interpolation in Space and Time</h3>
+    <p class="meta"><span lang="en">Master's thesis, 2026. Berliner Hochschule für Technik and Lawrence Berkeley National Laboratory.</span><span lang="de">Masterarbeit, 2026. Berliner Hochschule für Technik und Lawrence Berkeley National Laboratory.</span></p>
+    <p class="sum"><span lang="en">My master's thesis: forecasting groundwater levels at places where nobody measures them, with a GRU for time and a Gaussian process for space.</span><span lang="de">Meine Masterarbeit: Grundwasserstände dort vorhersagen, wo niemand misst, mit einem GRU für die Zeit und einem Gauß-Prozess für den Raum.</span></p>
+    <div class="links">
+     <a class="btn" href="https://github.com/row56/gist"><span lang="en">Code and thesis</span><span lang="de">Code und Arbeit</span></a>
+    </div>
+    <details class="more">
+     <summary><span lang="en">More details</span><span lang="de">Mehr Details</span></summary>
+     <div class="det">
+      <div>
+    <p><span lang="en">The point is to predict groundwater levels at wells the model was never trained on, by combining a temporal model with a spatial one: a GRU forecasts each well, and a Gaussian process carries the forecasts to unmonitored locations. Data: wells in Brandenburg, Germany.</span><span lang="de">Es geht darum, Grundwasserstände an Messstellen vorherzusagen, auf denen das Modell nie trainiert wurde. Dafür kombiniere ich ein zeitliches mit einem räumlichen Modell: Ein GRU prognostiziert jede Messstelle, ein Gauß-Prozess überträgt die Prognosen auf unbeobachtete Orte. Daten: Messstellen in Brandenburg.</span></p>
+    <p><span lang="en">I tried two ways of doing that: two-stage, and both parts trained end to end. The baseline is a Temporal Fusion Transformer.</span><span lang="de">Ich habe zwei Varianten ausprobiert: zweistufig, und beide Teile Ende-zu-Ende trainiert. Die Baseline ist ein Temporal Fusion Transformer.</span></p>
+      </div>
+   <ul>
+    <li><span lang="en">The GRU matches the Temporal Fusion Transformer baseline and is much lighter.</span><span lang="de">Das GRU erreicht die Temporal-Fusion-Transformer-Baseline und ist deutlich leichter.</span></li>
+    <li><span lang="en">Supervised by Prof. Felix Bießmann (BHT, Cognitive Algorithms Lab) and Dr. Charuleka Varadharajan (Berkeley Lab, Earth and Environmental Sciences Area).</span><span lang="de">Betreut von Prof. Felix Bießmann (BHT, Cognitive Algorithms Lab) und Dr. Charuleka Varadharajan (Berkeley Lab, Earth and Environmental Sciences Area).</span></li>
+    <li><span lang="en">Presented at the HydroML Symposium 2026 (UT Austin) and at Groundwater Modeling and More 2026 (Princeton University).</span><span lang="de">Vorgestellt beim HydroML Symposium 2026 (UT Austin) und bei Groundwater Modeling and More 2026 (Princeton University).</span></li>
+    <li><span lang="en">A joint paper with Berkeley Lab, BHT and the BGR (Germany's Federal Institute for Geosciences and Natural Resources) is in preparation.</span><span lang="de">Ein gemeinsames Paper mit Berkeley Lab, BHT und der BGR (Bundesanstalt für Geowissenschaften und Rohstoffe) ist in Vorbereitung.</span></li>
+   </ul>
+     </div>
+    </details>
+  </article>
+
+  <div class="also">
+   <div>
+    <h4><span lang="en">Corrective context for misleading headlines</span><span lang="de">Korrigierender Kontext für irreführende Schlagzeilen</span></h4>
+    <p><span lang="en">NLP course project at UC Berkeley (INFO 259, Prof. David Bamman): detect misleading headlines, then generate the context the headline leaves out.</span><span lang="de">NLP-Kursprojekt an der UC Berkeley (INFO 259, Prof. David Bamman): irreführende Schlagzeilen erkennen und den Kontext erzeugen, den die Schlagzeile weglässt.</span> <a href="https://github.com/row56/headlinecontext">Code</a></p>
+   </div>
+   <div>
+    <h4><span lang="en">Medical NLP at DATEXIS</span><span lang="de">Medizinisches NLP bei DATEXIS</span></h4>
+    <p><span lang="en">Student research assistant, 2024 to 2025. I built an interactive demo, published models and the AMEGA benchmark dataset on Hugging Face and wrote the group's Kubernetes onboarding.</span><span lang="de">Studentische Hilfskraft, 2024 bis 2025. Ich habe eine interaktive Demo gebaut, Modelle und den AMEGA-Benchmark-Datensatz auf Hugging Face veröffentlicht und das Kubernetes-Onboarding der Gruppe geschrieben.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.music{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px clamp(28px,5vw,72px);margin-bottom:40px;align-items:start}
+.ph{display:block;width:100%;height:auto;border-radius:6px}
+.mgrid .prizes{margin-top:22px}
+.prizes{margin:0;padding:0;list-style:none}.prizes li{padding:12px 0;border-top:1px solid var(--line)}.prizes li:first-child{border-top:1px solid var(--ink)}
+.prizes b{display:block;font-weight:700;font-stretch:85%;font-size:19px}
+.vids:not(.open) .x{display:none}
+.morev{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;margin-top:18px;border-radius:99px;border:1.5px solid #f3efe866;background:none;color:var(--ink);cursor:pointer}
+.vh{margin:34px 0 14px;padding-top:14px;border-top:1px solid var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+@media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vids{grid-template-columns:minmax(0,1fr)}}
+.vid a.v{display:flex;align-items:flex-end;justify-content:flex-end;aspect-ratio:16/9;background:var(--tile) center/cover no-repeat;border:1px solid var(--line);border-radius:6px;padding:12px}
+.vt{display:block;font-weight:800;font-stretch:62%;font-size:19px;line-height:1.1;color:var(--ink);margin-bottom:3px}
+.vid a.v i{width:44px;height:44px;border-radius:50%;background:var(--hot);position:relative}
+.vid a.v i::after{content:"";position:absolute;left:17px;top:13px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+.vid a.v:hover i{transform:scale(1.08)}.vid a.v i{transition:transform .15s}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+.vid p{margin:9px 0 0;font-size:15px;color:var(--mute)}.vid p b{color:var(--ink);font-weight:650}
+.vnote{margin-top:26px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band music" id="music">
+ <div class="in">
+  <h2><span lang="en">Music</span><span lang="de">Musik</span></h2>
+  <div class="mgrid">
+   <img class="ph" src="img/piano.jpg" width="1080" height="1080" alt="Robert Wienröder playing a grand piano on stage" loading="lazy">
+   <div>
+    <p><span lang="en">With Still In The Woods and Leléka I recorded four albums and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both and wrote many of the arrangements.</span><span lang="de">Mit Still In The Woods und Leléka habe ich vier Alben aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist und habe viele Arrangements geschrieben.</span></p>
+   <ul class="prizes">
+    <li><b><span lang="en">Emmy nomination, 2021</span><span lang="de">Emmy-Nominierung, 2021</span></b><span lang="en">Outstanding Original Music and Lyrics for "I Can't Remember Love" from The Queen's Gambit, written with Anna Hauss and William Horberg.</span><span lang="de">Outstanding Original Music and Lyrics für „I Can't Remember Love“ aus The Queen's Gambit, geschrieben mit Anna Hauss und William Horberg.</span></li>
+    <li><b>European Burghausen Young Jazz Prize, 2018</b><span lang="en">With Leléka.</span><span lang="de">Mit Leléka.</span></li>
+    <li><b>Creole Global Music Contest, 2017</b><span lang="en">With Leléka.</span><span lang="de">Mit Leléka.</span></li>
+   </ul>
+   </div>
+  </div>
+
+  <div id="vids">
+  <h3 class="vh"><span lang="en">Live videos</span><span lang="de">Live-Videos</span></h3>
+  <div class="vids">
+   <div class="vid"><a class="v" data-id="0GsRz4L1jCE" style="background-image:url(img/v/0GsRz4L1jCE.jpg)" href="https://www.youtube.com/watch?v=0GsRz4L1jCE" aria-label="Still In The Woods: Leverkusen"><i></i></a><p><strong class="vt">Still In The Woods: Leverkusen</strong><b><span lang="en">Jazztage, filmed by ARD.</span><span lang="de">Jazztage, gefilmt von der ARD.</span></b> 67 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="ZXUh4fzcmCE" data-start="4267" style="background-image:url(img/v/ZXUh4fzcmCE.jpg)" href="https://www.youtube.com/watch?v=ZXUh4fzcmCE&amp;t=4267s" aria-label="Still In The Woods: Lockdown livestream"><i></i></a><p><strong class="vt">Still In The Woods: Lockdown livestream</strong><b><span lang="en">For refugees on Lesvos.</span><span lang="de">Für Geflüchtete auf Lesbos.</span></b> 103 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="lUq1xGmzv4k" data-start="2275" style="background-image:url(img/v/lUq1xGmzv4k.jpg)" href="https://www.youtube.com/watch?v=lUq1xGmzv4k&amp;t=2275s" aria-label="Leléka: Jazz Bez, Ternopil"><i></i></a><p><strong class="vt">Leléka: Jazz Bez, Ternopil</strong><b><span lang="en">Festival concert in Ukraine.</span><span lang="de">Festivalkonzert in der Ukraine.</span></b> 56 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="ubKPREieSx0" style="background-image:url(img/v/ubKPREieSx0.jpg)" href="https://www.youtube.com/watch?v=ubKPREieSx0" aria-label="Leléka: Kyiv"><i></i></a><p><strong class="vt">Leléka: Kyiv</strong><b><span lang="en">Short clip.</span><span lang="de">Kurzer Ausschnitt.</span></b> 2 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="6f743LJtTKc" style="background-image:url(img/v/6f743LJtTKc.jpg)" href="https://www.youtube.com/watch?v=6f743LJtTKc" aria-label="Still In The Woods: Record release"><i></i></a><p><strong class="vt">Still In The Woods: Record release</strong><b><span lang="en">Kellerklub, Berlin.</span><span lang="de">Kellerklub, Berlin.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="yHm4bixGayw" style="background-image:url(img/v/yHm4bixGayw.jpg)" href="https://www.youtube.com/watch?v=yHm4bixGayw" aria-label="Still In The Woods: Gretchen"><i></i></a><p><strong class="vt">Still In The Woods: Gretchen</strong><b><span lang="en">Club Gretchen, Berlin.</span><span lang="de">Club Gretchen, Berlin.</span></b> 25 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="cOe4FzM0CSo" style="background-image:url(img/v/cOe4FzM0CSo.jpg)" href="https://www.youtube.com/watch?v=cOe4FzM0CSo" aria-label="Still In The Woods: Bubbles"><i></i></a><p><strong class="vt">Still In The Woods: Bubbles</strong><b><span lang="en">Live video.</span><span lang="de">Live-Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="nQOgAFTKEac" style="background-image:url(img/v/nQOgAFTKEac.jpg)" href="https://www.youtube.com/watch?v=nQOgAFTKEac" aria-label="Still In The Woods: Drip"><i></i></a><p><strong class="vt">Still In The Woods: Drip</strong><b><span lang="en">A piece by Tigran Hamasyan.</span><span lang="de">Von Tigran Hamasyan.</span></b> 10 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+  </div>
+  <button class="morev" type="button" aria-expanded="false"><span lang="en">Show 4 more</span><span lang="de">4 weitere zeigen</span></button>
+  <h3 class="vh"><span lang="en">Music videos</span><span lang="de">Musikvideos</span></h3>
+  <div class="vids">
+   <div class="vid"><a class="v" data-id="aFXqRYyAMGE" style="background-image:url(img/v/aFXqRYyAMGE.jpg)" href="https://www.youtube.com/watch?v=aFXqRYyAMGE" aria-label="I Can't Remember Love"><i></i></a><p><strong class="vt">I Can't Remember Love</strong><b><span lang="en">The Queen's Gambit (Netflix).</span><span lang="de">The Queen's Gambit (Netflix).</span></b> 3 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="13MbpNV1ya0" style="background-image:url(img/v/13MbpNV1ya0.jpg)" href="https://www.youtube.com/watch?v=13MbpNV1ya0" aria-label="Still In The Woods: Forget"><i></i></a><p><strong class="vt">Still In The Woods: Forget</strong><b><span lang="en">Studio recording, audio only.</span><span lang="de">Studioaufnahme, nur Audio.</span></b> 6 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="d2GcK6gjD-s" style="background-image:url(img/v/d2GcK6gjD-s.jpg)" href="https://www.youtube.com/watch?v=d2GcK6gjD-s" aria-label="Still In The Woods: Rootless Tree"><i></i></a><p><strong class="vt">Still In The Woods: Rootless Tree</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="dQU4P8zCWX8" style="background-image:url(img/v/dQU4P8zCWX8.jpg)" href="https://www.youtube.com/watch?v=dQU4P8zCWX8" aria-label="Still In The Woods: Fountain"><i></i></a><p><strong class="vt">Still In The Woods: Fountain</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="jCtd564vtVg" style="background-image:url(img/v/jCtd564vtVg.jpg)" href="https://www.youtube.com/watch?v=jCtd564vtVg" aria-label="Still In The Woods: Positions"><i></i></a><p><strong class="vt">Still In The Woods: Positions</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="xeDjFH7rfjc" style="background-image:url(img/v/xeDjFH7rfjc.jpg)" href="https://www.youtube.com/watch?v=xeDjFH7rfjc" aria-label="Still In The Woods: Swimming"><i></i></a><p><strong class="vt">Still In The Woods: Swimming</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="1yTn2VJcdEI" style="background-image:url(img/v/1yTn2VJcdEI.jpg)" href="https://www.youtube.com/watch?v=1yTn2VJcdEI" aria-label="Still In The Woods: Takeoff"><i></i></a><p><strong class="vt">Still In The Woods: Takeoff</strong><b><span lang="en">Studio recording, audio only.</span><span lang="de">Studioaufnahme, nur Audio.</span></b> 5 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid x"><a class="v" data-id="xmfstqjZYXo" style="background-image:url(img/v/xmfstqjZYXo.jpg)" href="https://www.youtube.com/watch?v=xmfstqjZYXo" aria-label="Still In The Woods: What Bothers You"><i></i></a><p><strong class="vt">Still In The Woods: What Bothers You</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 5 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+  </div>
+  <button class="morev" type="button" aria-expanded="false"><span lang="en">Show 4 more</span><span lang="de">4 weitere zeigen</span></button>
+  </div>
+  <p class="vnote"><span lang="en">Videos load from YouTube only after you click one.</span><span lang="de">Die Videos werden erst nach einem Klick von YouTube geladen.</span></p>
+ </div>
+</section>
+
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+.agrid p{font-size:clamp(18px,1.75vw,22px);line-height:1.5;max-width:none;margin-bottom:.9em}
+@media(max-width:760px){.agrid{grid-template-columns:minmax(0,1fr)}.agrid .ph{max-width:360px}}
+</style>
+<section class="band" id="about">
+ <div class="in">
+  <h2><span lang="en">About</span><span lang="de">Über mich</span></h2>
+  <div class="agrid">
+   <img class="ph" src="img/portrait.jpg" width="900" height="1255" alt="Robert Wienröder at the piano">
+   <div>
+    <p><span lang="en">I play piano, I write music, and for the last few years I've also been doing data science. I studied jazz piano in Berlin and toured a lot with my bands. Then I did a data science master's, spent three semesters at UC Berkeley and wrote my thesis at Berkeley Lab. I still play and compose.</span><span lang="de">Ich spiele Klavier, schreibe Musik und mache seit ein paar Jahren auch Data Science. Ich habe in Berlin Jazzklavier studiert und bin viel mit meinen Bands getourt. Dann habe ich einen Data-Science-Master gemacht, war drei Semester an der UC Berkeley und habe meine Masterarbeit am Berkeley Lab geschrieben. Ich spiele und komponiere weiterhin.</span></p>
+    <p><span lang="en">What I want to find out next: what do generative music models actually know about musical style? Do they get real stylistic diversity, or do they turn genres into clichés?</span><span lang="de">Was ich als Nächstes rausfinden will: Was wissen generative Musikmodelle eigentlich über musikalischen Stil? Kriegen sie echte stilistische Vielfalt hin, oder machen sie aus Genres Klischees?</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+.foot{background:#000;color:var(--ink)}.foot h2{margin-bottom:18px}
+.foot a{color:var(--ink)}.mail{font-size:clamp(22px,4.4vw,44px);font-weight:800;font-stretch:66%;overflow-wrap:anywhere;display:inline-block;margin-bottom:20px}
+.soc{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600}.soc a{padding:10px 0}
+.legal{margin-top:40px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 22px}
+</style>
+<footer class="band foot" id="contact">
+ <div class="in">
+  <h2><span lang="en">Contact</span><span lang="de">Kontakt</span></h2>
+  <a class="mail" href="mailto:kontakt@robert-wienroeder.de">kontakt@robert-wienroeder.de</a>
+  <div class="soc">
+   <a href="https://github.com/row56">GitHub</a>
+   <a href="https://tinyurl.com/linkedinrobertwienroeder">LinkedIn</a>
+   <a href="https://www.instagram.com/rowiemusic/">Instagram</a>
+  </div>
+  <div class="legal"><span>© 2026 <span lang="en">Robert Wienroeder</span><span lang="de">Robert Wienröder</span></span><a href="impressum.html"><span lang="en">Legal notice and privacy</span><span lang="de">Impressum und Datenschutz</span></a></div>
+ </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.title=l==='de'?'Robert Wienröder':'Robert Wienroeder';try{localStorage.setItem('lang',l)}catch(e){}};
+try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')setLang(s)}catch(e){}
+document.getElementById('lang').addEventListener('click',()=>setLang(root.dataset.lang==='en'?'de':'en'));
+
+/* piano roll: [pitch,start,end] from the model's MIDI files, 1.5 units = 1 beat */
+const V={
+ orig:[[64,0,1.5],[64,1.5,3],[65,3,4.5],[67,4.5,6],[67,6,7.5],[65,7.5,9],[64,9,10.5],[62,10.5,12],[60,12,13.5],[60,13.5,15],[62,15,16.5],[64,16.5,18],[64,18,20.25],[62,20.25,21],[62,21,24]],
+ m3:[[64,0,2.25],[64,2.25,3],[64,3,4.5],[65,4.5,6],[67,6,7.5],[65,7.5,9],[64,9,10.5],[62,10.5,12],[60,12,13.5],[60,13.5,15],[62,15,16.5],[62,16.5,18],[64,18,19.5],[64,19.5,21],[62,21,24]],
+ p3:[[64,0,.75],[64,.75,2.25],[65,2.25,3.75],[67,3.75,5.25],[68,5.25,6.75],[67,6.75,8.25],[65,8.25,9.37],[64,9.37,10.5],[62,10.5,11.63],[60,11.63,12.75],[60,12.75,14.25],[62,14.25,16.5],[62,16.5,17.63],[64,17.63,18.75],[62,18.75,24]],
+ blues:[[64,0,1.5],[65,1.5,3],[64,3,4.5],[67,4.5,6],[67,6,7.5],[65,7.5,9],[63,9,10.5],[63,10.5,12],[60,12,13.5],[60,13.5,15],[62,15,16.5],[63,16.5,18],[64,18,20.25],[62,20.25,21],[63,21,24]]};
+const svg=document.getElementById('roll'),play=document.getElementById('play'),ctl=document.getElementById('ctl');
+const BEAT=.75,LEAD=4,SMP={60:'C4',63:'Ds4',66:'Fs4',69:'A4'};
+let cur='orig',raf=0,ctx=null,bufs=null,master=null,clk=null,rev=null,t0=0,playing=false,endTimer=0;
+const draw=()=>{
+ let g='';
+ for(let b=0;b<=16;b++)g+=`<line x1="${b}" x2="${b}" y1="0" y2="14" stroke="#f3efe8" stroke-opacity="${b%4?.07:.22}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+ g+=V[cur].map(([p,s,e])=>`<rect x="${(s/1.5+.04).toFixed(3)}" y="${71-p}" width="${((e-s)/1.5-.08).toFixed(3)}" height=".8" fill="${[1,3,6,8,10].includes(p%12)?'#d2323f':'#f3efe8'}"/>`).join('');
+ g+='<line id="ph" x1="0" x2="0" y1="0" y2="14" stroke="#d2323f" stroke-width="2" vector-effect="non-scaling-stroke" visibility="hidden"/>';
+ svg.innerHTML=g;
+};
+const label=on=>{play.innerHTML=on?'<span lang="en">Stop</span><span lang="de">Stopp</span>':'<span lang="en">Play</span><span lang="de">Abspielen</span>'};
+const load=async()=>{
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ if(ctx.state==='suspended')await ctx.resume();
+ if(!bufs){bufs={};await Promise.all(Object.entries(SMP).map(async([m,n])=>{const a=await fetch('samples/'+n+'.mp3').then(r=>r.arrayBuffer());bufs[m]=await new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))}))}
+};
+const tickAt=(t,strong)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=strong?1500:1100;g.gain.setValueAtTime(strong?.16:.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(clk);o.start(t);o.stop(t+.06)};
+const noteAt=(p,t,d)=>{
+ const base=[60,63,66,69].reduce((a,b)=>Math.abs(b-p)<Math.abs(a-p)?b:a),src=ctx.createBufferSource(),g=ctx.createGain();
+ src.buffer=bufs[base];src.playbackRate.value=2**((p-base)/12);
+ g.gain.setValueAtTime(.85,t);g.gain.setValueAtTime(.85,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.6);
+ src.connect(g).connect(master);src.start(t);src.stop(t+d+.65);
+};
+const frame=()=>{
+ if(!playing)return;
+ const ph=document.getElementById('ph'),b=(ctx.currentTime-t0)/BEAT-LEAD;
+ if(ph){ph.setAttribute('visibility',b>=0&&b<=16?'visible':'hidden');ph.setAttribute('x1',b);ph.setAttribute('x2',b)}
+ raf=requestAnimationFrame(frame);
+};
+const stop=()=>{
+ playing=false;clearTimeout(endTimer);cancelAnimationFrame(raf);label(false);
+ if(master){try{master.gain.setTargetAtTime(0,ctx.currentTime,.02);clk.gain.setTargetAtTime(0,ctx.currentTime,.02)}catch(e){}const m=master,c=clk;setTimeout(()=>{try{m.disconnect();c.disconnect()}catch(e){}},250);master=null}
+ const ph=document.getElementById('ph');if(ph)ph.setAttribute('visibility','hidden');
+};
+const start=async()=>{
+ try{await load()}catch(e){label(false);return}
+ if(!rev){const n=Math.floor(ctx.sampleRate*2.4),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}rev=ctx.createConvolver();rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.2;rev.connect(wet).connect(ctx.destination)}
+ master=ctx.createGain();master.connect(ctx.destination);master.connect(rev);clk=ctx.createGain();clk.connect(ctx.destination);t0=ctx.currentTime+.08;
+ for(let b=0;b<LEAD+16;b++)tickAt(t0+b*BEAT,b<LEAD||b%4===0);
+ V[cur].forEach(([p,s,e])=>noteAt(p,t0+(LEAD+s/1.5)*BEAT,(e-s)/1.5*BEAT));
+ playing=true;label(true);frame();endTimer=setTimeout(stop,(LEAD+17)*BEAT*1000);
+};
+play.addEventListener('click',()=>playing?stop():start());
+ctl.addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(!b)return;
+ const was=playing;stop();cur=b.dataset.k;
+ ctl.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ draw();if(was)start();
+});
+draw();
+
+document.querySelectorAll('.morev').forEach(b=>b.addEventListener('click',()=>{
+ const g=b.previousElementSibling,o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);
+ b.innerHTML=o?'<span lang="en">Show less</span><span lang="de">Weniger zeigen</span>':'<span lang="en">Show 4 more</span><span lang="de">4 weitere zeigen</span>';
+}));
+/* videos: embed on click on the real site, plain link elsewhere */
+const canEmbed=/(^|\.)robert-wienroeder\.de$|\.github\.io$|^localhost$|^127\./.test(location.hostname);
+document.getElementById('vids').addEventListener('click',e=>{
+ const a=e.target.closest('a.v');if(!a||!canEmbed)return;
+ e.preventDefault();
+ const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0'+(a.dataset.start?'&start='+a.dataset.start:'');
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.getAttribute('aria-label');
+ a.replaceWith(f);
+});
+}
+</script>
+</body>
+</html>
