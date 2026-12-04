@@ -40,6 +40,11 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 .hd{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px clamp(28px,4vw,56px);align-items:end;margin-bottom:clamp(22px,3vw,36px)}
 .hd .lede{margin-bottom:0}.hd img{display:block;width:100%;height:clamp(160px,19vw,240px);object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(transparent,#000 16%,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(transparent,#000 16%,#000 72%,transparent);mask-composite:intersect}
 @media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}.hd img{order:-1;height:180px;margin-top:18px}.hd h1{margin-top:14px}}
+.demo{--note:#f3efe8;--grid:#f3efe8;background:#4a131b;border:1px solid #6b2029;border-radius:12px;padding:clamp(18px,2.6vw,34px)}
+.demo .roll{background:#1d070b;border-color:#6b2029}
+.roll .n{fill:var(--note)}.roll .o{fill:var(--hot)}.roll .g{stroke:var(--grid)}.roll .ph{stroke:var(--hot)}
+.demo .cap{color:#e2cfd1}
+.dl{display:flex;flex-wrap:wrap;gap:4px 22px;margin:14px 0 0;max-width:none}.dl a{color:var(--ink);font-weight:600;font-size:15px;padding:10px 0;text-decoration-color:#f3efe888}.dl a:hover{text-decoration-color:var(--ink)}
 .rt{font-size:clamp(18px,2vw,22px);font-weight:650;margin:0 0 12px;max-width:none}
 .roll{position:relative;height:clamp(180px,32vh,300px);background:#0c0c0c;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .roll svg{position:absolute;inset:0;width:100%;height:100%}
@@ -66,6 +71,7 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
    </div>
    <img src="img/robert-wide.jpg" width="1200" height="607" alt="Robert Wienröder">
   </div>
+  <div class="demo">
   <p class="rt"><span lang="en">My latest project: hear Beethoven's "Ode to Joy" get more jazzy, more classical, or more bluesy.</span><span lang="de">Mein neuestes Projekt: Hör dir an, wie Beethovens „Ode an die Freude“ jazziger, klassischer oder bluesiger wird.</span></p>
   <div class="roll"><svg id="roll" viewBox="0 0 16 14" preserveAspectRatio="none" role="img" aria-label="Piano roll of the selected melody"></svg></div>
   <div class="ctl" id="ctl">
@@ -76,6 +82,8 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
    <button type="button" data-k="blues" aria-pressed="false"><span lang="en">More bluesy</span><span lang="de">Bluesiger</span></button>
   </div>
   <p class="cap"><span lang="en">One voice, no harmony, no swing: just the notes my model outputs. Red notes are outside the scale. Piano sound and click are only there for playback.</span><span lang="de">Eine Stimme, keine Harmonie, kein Swing: nur die Noten, die mein Modell ausgibt. Rote Noten liegen außerhalb der Tonleiter. Klavierklang und Klick sind nur fürs Abspielen da.</span></p>
+
+  <p class="dl"><a href="#research"><span lang="en">About the project</span><span lang="de">Mehr zum Projekt</span></a><a href="https://row56.github.io/cannotesalonebejazzy/"><span lang="en">All audio examples</span><span lang="de">Alle Hörbeispiele</span></a><a href="https://github.com/row56/cannotesalonebejazzy/blob/main/Wienroeder_CanNotesAloneBeJazzy.pdf"><span lang="en">Paper (PDF)</span><span lang="de">Paper (PDF)</span></a><a href="https://github.com/row56/cannotesalonebejazzy"><span lang="en">Code</span><span lang="de">Code</span></a></p>  </div>
  </div>
 </header>
 
@@ -173,6 +181,8 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 .prizes{margin:0;padding:0;list-style:none}.prizes li{padding:12px 0;border-top:1px solid var(--line)}.prizes li:first-child{border-top:1px solid var(--ink)}
 .prizes b{display:block;font-weight:700;font-stretch:85%;font-size:19px}
 .vids:not(.open) .x{display:none}
+.morev,.more summary::before{transition:background .15s,border-color .15s}
+.morev:hover,.more summary:hover::before{background:#4a131b;border-color:#6b2029}
 .morev{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;margin-top:18px;border-radius:99px;border:1.5px solid #f3efe866;background:none;color:var(--ink);cursor:pointer}
 .vh{margin:34px 0 14px;padding-top:14px;border-top:1px solid var(--ink)}
 .vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
@@ -194,7 +204,7 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
   <div class="mgrid">
    <img class="ph" src="img/piano.jpg" width="1080" height="1080" alt="Robert Wienröder playing a grand piano on stage" loading="lazy">
    <div>
-    <p><span lang="en">With Still In The Woods and Leléka I recorded four albums and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both and wrote many of the arrangements.</span><span lang="de">Mit Still In The Woods und Leléka habe ich vier Alben aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist und habe viele Arrangements geschrieben.</span></p>
+    <p><span lang="en">With Still In The Woods and Leléka I recorded four albums and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both, wrote many of the arrangements and managed Still In The Woods.</span><span lang="de">Mit Still In The Woods und Leléka habe ich vier Alben aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist, habe viele Arrangements geschrieben und Still In The Woods gemanagt.</span></p>
    <ul class="prizes">
     <li><b><span lang="en">Emmy nomination, 2021</span><span lang="de">Emmy-Nominierung, 2021</span></b><span lang="en">Outstanding Original Music and Lyrics for "I Can't Remember Love" from The Queen's Gambit, written with Anna Hauss and William Horberg.</span><span lang="de">Outstanding Original Music and Lyrics für „I Can't Remember Love“ aus The Queen's Gambit, geschrieben mit Anna Hauss und William Horberg.</span></li>
     <li><b>European Burghausen Young Jazz Prize, 2018</b><span lang="en">With Leléka.</span><span lang="de">Mit Leléka.</span></li>
@@ -253,10 +263,11 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 </main>
 
 <style>
-.foot{background:#000;color:var(--ink)}.foot h2{margin-bottom:18px}
+.foot{background:#4a131b;color:var(--ink)}
+.foot a{text-decoration-color:#f3efe888}.foot h2{margin-bottom:18px}
 .foot a{color:var(--ink)}.mail{font-size:clamp(22px,4.4vw,44px);font-weight:800;font-stretch:66%;overflow-wrap:anywhere;display:inline-block;margin-bottom:20px}
 .soc{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600}.soc a{padding:10px 0}
-.legal{margin-top:40px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 22px}
+.legal{margin-top:40px;font-size:14px;color:#e2cfd1;display:flex;flex-wrap:wrap;gap:6px 22px}
 </style>
 <footer class="band foot" id="contact">
  <div class="in">
@@ -289,9 +300,9 @@ const BEAT=.75,LEAD=4,SMP={60:'C4',63:'Ds4',66:'Fs4',69:'A4'};
 let cur='orig',raf=0,ctx=null,bufs=null,master=null,clk=null,rev=null,t0=0,playing=false,endTimer=0;
 const draw=()=>{
  let g='';
- for(let b=0;b<=16;b++)g+=`<line x1="${b}" x2="${b}" y1="0" y2="14" stroke="#f3efe8" stroke-opacity="${b%4?.07:.22}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
- g+=V[cur].map(([p,s,e])=>`<rect x="${(s/1.5+.04).toFixed(3)}" y="${71-p}" width="${((e-s)/1.5-.08).toFixed(3)}" height=".8" fill="${[1,3,6,8,10].includes(p%12)?'#d2323f':'#f3efe8'}"/>`).join('');
- g+='<line id="ph" x1="0" x2="0" y1="0" y2="14" stroke="#d2323f" stroke-width="2" vector-effect="non-scaling-stroke" visibility="hidden"/>';
+ for(let b=0;b<=16;b++)g+=`<line x1="${b}" x2="${b}" y1="0" y2="14" class="g" stroke-opacity="${b%4?.1:.3}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+ g+=V[cur].map(([p,s,e])=>`<rect x="${(s/1.5+.04).toFixed(3)}" y="${71-p}" width="${((e-s)/1.5-.08).toFixed(3)}" height=".8" class="${[1,3,6,8,10].includes(p%12)?'o':'n'}"/>`).join('');
+ g+='<line id="ph" x1="0" x2="0" y1="0" y2="14" class="ph" stroke-width="2" vector-effect="non-scaling-stroke" visibility="hidden"/>';
  svg.innerHTML=g;
 };
 const label=on=>{play.innerHTML=on?'<span lang="en">Stop</span><span lang="de">Stopp</span>':'<span lang="en">Play</span><span lang="de">Abspielen</span>'};
