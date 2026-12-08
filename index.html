@@ -181,7 +181,11 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 .ph{display:block;width:100%;height:auto;border-radius:6px}
 .mgrid .prizes{margin-top:22px}
 .prizes{margin:0;padding:0;list-style:none}.prizes li{padding:12px 0;border-top:1px solid var(--line)}.prizes li:first-child{border-top:1px solid var(--ink)}
-.prizes b{display:block;font-weight:700;font-stretch:85%;font-size:19px}
+.prizes b{display:block;font-weight:700;font-stretch:85%;font-size:19px}.prizes .sm b{display:inline}
+.spo{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 22px;padding:14px 16px;border:0;border-radius:12px;background:#4a131b;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .15s}.spo:hover{background:#5c1822}
+.spot{flex:1;display:flex;flex-direction:column;gap:2px;font-size:15px}.spot b{font-size:17px}
+.spop{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#000;font-size:15px;padding-left:3px}
+iframe.spf{display:block;width:100%;height:352px;border:0;border-radius:12px;margin:0 0 22px}
 .vids:not(.open) .x{display:none}
 .morev,.more summary::before{transition:background .15s,border-color .15s}
 .morev:hover,.more summary:hover::before{background:#4a131b;border-color:#6b2029}
@@ -206,11 +210,12 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
   <div class="mgrid">
    <img class="ph" src="img/piano.jpg" width="1080" height="1080" alt="Robert Wienröder playing a grand piano on stage" loading="lazy">
    <div>
+    <button class="spo" type="button" data-src="https://open.spotify.com/embed/artist/764cRkAWyDYE4RSJJQ8FGo?theme=0"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.5 9.3c3.6-1.1 7.8-.8 11 1M7 12.4c3-.9 6.3-.6 9 .9M7.6 15.3c2.4-.7 4.9-.5 7 .7" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="spot"><b>Robert Wienröder</b><span lang="en">Top songs on Spotify</span><span lang="de">Beliebteste Songs auf Spotify</span></span><span class="spop" aria-hidden="true">&#9654;</span></button>
     <p><span lang="en">With Still In The Woods and Leléka I made five records and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both, wrote many of the arrangements and managed Still In The Woods.</span><span lang="de">Mit Still In The Woods und Leléka habe ich fünf Platten aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist, habe viele Arrangements geschrieben und Still In The Woods gemanagt.</span></p>
    <ul class="prizes">
     <li><b><span lang="en">Emmy nomination, 2021</span><span lang="de">Emmy-Nominierung, 2021</span></b><span lang="en">Outstanding Original Music and Lyrics for "I Can't Remember Love" from The Queen's Gambit, written with Anna Hauss and William Horberg.</span><span lang="de">Outstanding Original Music and Lyrics für „I Can't Remember Love“ aus The Queen's Gambit, geschrieben mit Anna Hauss und William Horberg.</span></li>
-    <li><b>European Burghausen Young Jazz Prize, 2018</b><span lang="en">With Leléka.</span><span lang="de">Mit Leléka.</span></li>
-    <li><b>Creole Global Music Contest, 2017</b><span lang="en">With Leléka.</span><span lang="de">Mit Leléka.</span></li>
+    <li class="sm"><b>European Burghausen Young Jazz Prize, 2018</b> <span lang="en">with Leléka</span><span lang="de">mit Leléka</span></li>
+    <li class="sm"><b>Creole Global Music Contest, 2017</b> <span lang="en">with Leléka</span><span lang="de">mit Leléka</span></li>
    </ul>
    </div>
   </div>
@@ -290,7 +295,6 @@ const setLang=l=>{root.dataset.lang=l;root.lang=l;document.title=l==='de'?'Rober
 try{const s=localStorage.getItem('lang');if(s==='de'||s==='en')setLang(s)}catch(e){}
 document.getElementById('lang').addEventListener('click',()=>setLang(root.dataset.lang==='en'?'de':'en'));
 
-/* piano roll: [pitch,start,end] from the model's MIDI files, 1.5 units = 1 beat */
 const V={
  orig:[[64,0,1.5],[64,1.5,3],[65,3,4.5],[67,4.5,6],[67,6,7.5],[65,7.5,9],[64,9,10.5],[62,10.5,12],[60,12,13.5],[60,13.5,15],[62,15,16.5],[64,16.5,18],[64,18,20.25],[62,20.25,21],[62,21,24]],
  m3:[[64,0,2.25],[64,2.25,3],[64,3,4.5],[65,4.5,6],[67,6,7.5],[65,7.5,9],[64,9,10.5],[62,10.5,12],[60,12,13.5],[60,13.5,15],[62,15,16.5],[62,16.5,18],[64,18,19.5],[64,19.5,21],[62,21,24]],
@@ -351,8 +355,8 @@ document.querySelectorAll('.morev').forEach(b=>b.addEventListener('click',()=>{
  const g=b.previousElementSibling,o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);
  b.innerHTML=o?'<span lang="en">Show less</span><span lang="de">Weniger zeigen</span>':'<span lang="en">Show 4 more</span><span lang="de">4 weitere zeigen</span>';
 }));
-/* videos: embed on click on the real site, plain link elsewhere */
 const canEmbed=/(^|\.)robert-wienroeder\.de$|\.github\.io$|^localhost$|^127\./.test(location.hostname);
+document.querySelectorAll('.spo').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.className='spf';f.src=b.dataset.src;f.title='Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';b.replaceWith(f)}));
 document.getElementById('vids').addEventListener('click',e=>{
  const a=e.target.closest('a.v');if(!a||!canEmbed)return;
  e.preventDefault();
