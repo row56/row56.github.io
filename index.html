@@ -7,11 +7,6 @@
 <meta name="description" content="Robert Wienroeder (Wienröder): machine learning for music, groundwater forecasting, jazz piano and composition.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='2' y='10' width='5' height='2' fill='%23f3efe8'/%3E%3Crect x='6' y='6' width='5' height='2' fill='%23d2323f'/%3E%3Crect x='10' y='3' width='4' height='2' fill='%23f3efe8'/%3E%3C/svg%3E">
 <style>
-/* VOICE: plain, first person, a researcher who is also a musician
-   IDEA: a grand piano: black lacquer, ivory keys, one strip of red felt
-   PICTURE: a playable piano roll, a famous melody moved along the jazz axis
-   COLOUR AND TYPE: pure black, ivory text and notes, felt red for the one accent; Archivo, condensed for titles
-   LAYOUT: black throughout, sections divided by hairlines */
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:dark;--bg:#000;--ink:#f3efe8;--mute:#9d978d;--line:#2a2a2a;--field:#000;--hot:#d2323f;--link:#f3efe8;--soft:#000;--tile:#121212}
 *{box-sizing:border-box;min-width:0}
@@ -100,12 +95,13 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 .more[open] summary::before{content:"−"}
 .det{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);padding-top:14px}
 @media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+.det.one{grid-template-columns:minmax(0,1fr);max-width:78ch}
+.also{border-top:1px solid var(--ink);padding-top:26px;max-width:78ch}
+.also h4{margin:0 0 4px;font-size:19px;font-weight:700;font-stretch:85%}
 .proj ul{margin:0;padding:0;list-style:none}.proj li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}.proj li:first-child{border-top:0;padding-top:0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#000;text-decoration:none;font-weight:600;font-size:15px}
 .btn.alt{background:none;color:var(--ink);border:1.5px solid #f3efe866}
-.also{border-top:1px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px clamp(28px,5vw,72px)}
-.also h4{margin:0 0 4px;font-size:19px;font-weight:700;font-stretch:85%}
 
 </style>
 <section class="band" id="research">
@@ -114,7 +110,7 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
 
   <article class="proj">
    <h3>Can Notes Alone Be Jazzy?</h3>
-    <p class="meta"><span lang="en">ISMIR 2026, Late-Breaking Demo. Single author.</span><span lang="de">ISMIR 2026, Late-Breaking Demo. Alleinautor.</span></p>
+    <p class="meta"><span lang="en">ISMIR 2026, Late-Breaking Demo, single author</span><span lang="de">ISMIR 2026, Late-Breaking Demo, Alleinautor</span></p>
     <p class="sum"><span lang="en">A melody model with a learned jazz axis: move a melody along it and it gets more or less jazzy. It is the model behind the demo at the top.</span><span lang="de">Ein Melodie-Modell mit gelernter Jazz-Achse: Verschiebt man eine Melodie entlang der Achse, wird sie mehr oder weniger jazzig. Es ist das Modell hinter der Demo oben.</span></p>
     <div class="links">
      <a class="btn" href="https://github.com/row56/cannotesalonebejazzy/blob/main/Wienroeder_CanNotesAloneBeJazzy.pdf">Paper (PDF)</a>
@@ -123,54 +119,37 @@ h1{font-size:clamp(42px,7.7vw,96px);line-height:.96;font-weight:700;font-stretch
     </div>
     <details class="more">
      <summary><span lang="en">More details</span><span lang="de">Mehr Details</span></summary>
-     <div class="det">
+     <div class="det one">
       <div>
     <p><span lang="en">A melodic VAE trained on jazz and classical melodies: monophonic, 16th grid, no harmony, no swing, no sound. After training I take the difference between the jazz and classical centroids in the latent space and use it as a jazz axis. Moving a melody along that axis and decoding it makes it more or less jazzy.</span><span lang="de">Ein melodischer VAE, trainiert auf Jazz- und Klassikmelodien: einstimmig, Sechzehntelraster, keine Harmonie, kein Swing, kein Klang. Nach dem Training nehme ich die Differenz zwischen Jazz- und Klassik-Zentroid im latenten Raum als Jazz-Achse. Verschiebt man eine Melodie entlang der Achse und dekodiert sie, wird sie mehr oder weniger jazzig.</span></p>
-    <p><span lang="en">The first model separated jazz and classical at AUC 0.99, but it was mostly separating transcribed performances from sheet music. So the final model is trained on both formats for both genres, and the test sets cover both genres in both formats.</span><span lang="de">Das erste Modell trennte Jazz und Klassik mit AUC 0,99, aber eigentlich trennte es transkribierte Aufnahmen von Notentext. Das finale Modell ist deshalb für beide Genres auf beiden Formaten trainiert, und die Testsets decken beide Genres in beiden Formaten ab.</span></p>
+    <p><span lang="en">The first model separated jazz and classical at AUC 0.99, but it was mostly separating transcribed performances from sheet music. So the final model is trained on both formats for both genres. Held-out jazz melodies land on the jazz side in both formats, and the further a melody moves toward jazz, the more syncopation and out-of-scale notes it gets.</span><span lang="de">Das erste Modell trennte Jazz und Klassik mit AUC 0,99, aber eigentlich trennte es transkribierte Aufnahmen von Notentext. Das finale Modell ist deshalb für beide Genres auf beiden Formaten trainiert. Zurückgehaltene Jazzmelodien landen in beiden Formaten auf der Jazz-Seite, und je weiter man eine Melodie Richtung Jazz verschiebt, desto mehr Synkopen und leiterfremde Töne bekommt sie.</span></p>
       </div>
-   <ul>
-    <li><span lang="en">All held-out jazz sets land on the jazz side, in both formats (AUC against classical 0.78 to 0.94).</span><span lang="de">Alle zurückgehaltenen Jazz-Sets landen auf der Jazz-Seite, in beiden Formaten (AUC gegen Klassik 0,78 bis 0,94).</span></li>
-    <li><span lang="en">20 melodies moved from −3 to +3 SD: syncopation goes from 0.53 to 0.71, out-of-scale notes from 2.2% to 5.1%, density stays about the same.</span><span lang="de">20 Melodien von −3 auf +3 SD verschoben: Synkopierung von 0,53 auf 0,71, leiterfremde Töne von 2,2&nbsp;% auf 5,1&nbsp;%, Dichte bleibt etwa gleich.</span></li>
-    <li><span lang="en">Blind pilot: I picked the jazzier clip in 17 of 18 pairs. I built the model, so it's only a pilot. A listening study with 20 people is in preparation.</span><span lang="de">Blinder Pilottest: Ich habe in 17 von 18 Paaren den jazzigeren Clip erkannt. Ich habe das Modell gebaut, also ist es nur ein Pilot. Eine Hörstudie mit 20 Leuten ist in Vorbereitung.</span></li>
-    <li><span lang="en">Syncopation alone separates the genres almost as well (AUC 0.855 vs 0.894). But a descriptor can't move and decode melodies, the model can.</span><span lang="de">Synkopierung allein trennt die Genres fast genauso gut (AUC 0,855 gegenüber 0,894). Aber ein Deskriptor kann keine Melodien verschieben und dekodieren, das Modell schon.</span></li>
-   </ul>
      </div>
     </details>
   </article>
 
   <article class="proj">
    <h3>GIST: Groundwater Interpolation in Space and Time</h3>
-    <p class="meta"><span lang="en">Master's thesis, 2026. Berliner Hochschule für Technik and Lawrence Berkeley National Laboratory.</span><span lang="de">Masterarbeit, 2026. Berliner Hochschule für Technik und Lawrence Berkeley National Laboratory.</span></p>
+    <p class="meta"><span lang="en">Master's thesis, 2026, Berliner Hochschule für Technik and Lawrence Berkeley National Laboratory</span><span lang="de">Masterarbeit, 2026, Berliner Hochschule für Technik und Lawrence Berkeley National Laboratory</span></p>
     <p class="sum"><span lang="en">My master's thesis: forecasting groundwater levels at places where nobody measures them, with a GRU for time and a Gaussian process for space.</span><span lang="de">Meine Masterarbeit: Grundwasserstände dort vorhersagen, wo niemand misst, mit einem GRU für die Zeit und einem Gauß-Prozess für den Raum.</span></p>
     <div class="links">
      <a class="btn" href="https://github.com/row56/gist"><span lang="en">Code and thesis</span><span lang="de">Code und Arbeit</span></a>
     </div>
     <details class="more">
      <summary><span lang="en">More details</span><span lang="de">Mehr Details</span></summary>
-     <div class="det">
+     <div class="det one">
       <div>
     <p><span lang="en">The point is to predict groundwater levels at wells the model was never trained on, by combining a temporal model with a spatial one: a GRU forecasts each well, and a Gaussian process carries the forecasts to unmonitored locations. Data: wells in Brandenburg, Germany.</span><span lang="de">Es geht darum, Grundwasserstände an Messstellen vorherzusagen, auf denen das Modell nie trainiert wurde. Dafür kombiniere ich ein zeitliches mit einem räumlichen Modell: Ein GRU prognostiziert jede Messstelle, ein Gauß-Prozess überträgt die Prognosen auf unbeobachtete Orte. Daten: Messstellen in Brandenburg.</span></p>
-    <p><span lang="en">I tried two ways of doing that: two-stage, and both parts trained end to end. The baseline is a Temporal Fusion Transformer.</span><span lang="de">Ich habe zwei Varianten ausprobiert: zweistufig, und beide Teile Ende-zu-Ende trainiert. Die Baseline ist ein Temporal Fusion Transformer.</span></p>
+    <p><span lang="en">I tried two ways of doing that: two-stage, and both parts trained end to end. Overall, two-stage is better. For isolated wells, more than about 4.5&nbsp;km from the nearest training well, end-to-end wins in 37 of 40 random seeds.</span><span lang="de">Ich habe zwei Varianten ausprobiert: zweistufig, und beide Teile Ende-zu-Ende trainiert. Insgesamt ist zweistufig besser. Bei isolierten Messstellen, mehr als etwa 4,5&nbsp;km von der nächsten Trainingsmessstelle entfernt, gewinnt Ende-zu-Ende in 37 von 40 Seeds.</span></p>
+    <p><span lang="en">I presented the work at the HydroML Symposium 2026 (UT Austin) and at Groundwater Modeling and More 2026 (Princeton University). A joint paper with Berkeley Lab, BHT and the BGR (Germany's Federal Institute for Geosciences and Natural Resources) is in preparation.</span><span lang="de">Vorgestellt habe ich die Arbeit beim HydroML Symposium 2026 (UT Austin) und bei Groundwater Modeling and More 2026 (Princeton University). Ein gemeinsames Paper mit Berkeley Lab, BHT und der BGR (Bundesanstalt für Geowissenschaften und Rohstoffe) ist in Vorbereitung.</span></p>
       </div>
-   <ul>
-    <li><span lang="en">The GRU matches the Temporal Fusion Transformer baseline and is much lighter.</span><span lang="de">Das GRU erreicht die Temporal-Fusion-Transformer-Baseline und ist deutlich leichter.</span></li>
-    <li><span lang="en">Supervised by Prof. Felix Bießmann (BHT, Cognitive Algorithms Lab) and Dr. Charuleka Varadharajan (Berkeley Lab, Earth and Environmental Sciences Area).</span><span lang="de">Betreut von Prof. Felix Bießmann (BHT, Cognitive Algorithms Lab) und Dr. Charuleka Varadharajan (Berkeley Lab, Earth and Environmental Sciences Area).</span></li>
-    <li><span lang="en">Presented at the HydroML Symposium 2026 (UT Austin) and at Groundwater Modeling and More 2026 (Princeton University).</span><span lang="de">Vorgestellt beim HydroML Symposium 2026 (UT Austin) und bei Groundwater Modeling and More 2026 (Princeton University).</span></li>
-    <li><span lang="en">A joint paper with Berkeley Lab, BHT and the BGR (Germany's Federal Institute for Geosciences and Natural Resources) is in preparation.</span><span lang="de">Ein gemeinsames Paper mit Berkeley Lab, BHT und der BGR (Bundesanstalt für Geowissenschaften und Rohstoffe) ist in Vorbereitung.</span></li>
-   </ul>
      </div>
     </details>
   </article>
 
   <div class="also">
-   <div>
-    <h4><span lang="en">Corrective context for misleading headlines</span><span lang="de">Korrigierender Kontext für irreführende Schlagzeilen</span></h4>
-    <p><span lang="en">NLP course project at UC Berkeley (INFO 259, Prof. David Bamman): detect misleading headlines, then generate the context the headline leaves out.</span><span lang="de">NLP-Kursprojekt an der UC Berkeley (INFO 259, Prof. David Bamman): irreführende Schlagzeilen erkennen und den Kontext erzeugen, den die Schlagzeile weglässt.</span> <a href="https://github.com/row56/headlinecontext">Code</a></p>
-   </div>
-   <div>
-    <h4><span lang="en">Medical NLP at DATEXIS</span><span lang="de">Medizinisches NLP bei DATEXIS</span></h4>
-    <p><span lang="en">Student research assistant, 2024 to 2025. I built an interactive demo, published models and the AMEGA benchmark dataset on Hugging Face and wrote the group's Kubernetes onboarding.</span><span lang="de">Studentische Hilfskraft, 2024 bis 2025. Ich habe eine interaktive Demo gebaut, Modelle und den AMEGA-Benchmark-Datensatz auf Hugging Face veröffentlicht und das Kubernetes-Onboarding der Gruppe geschrieben.</span></p>
-   </div>
+   <h4><span lang="en">Corrective context for misleading headlines</span><span lang="de">Korrigierender Kontext für irreführende Schlagzeilen</span></h4>
+   <p><span lang="en">NLP course project at UC Berkeley (INFO 259, Prof. David Bamman). A classifier flags clickbait headlines (92.6% accuracy), and a fine-tuned T5 model generates the context the headline leaves out.</span><span lang="de">NLP-Kursprojekt an der UC Berkeley (INFO 259, Prof. David Bamman). Ein Klassifikator erkennt Clickbait-Schlagzeilen (92,6&nbsp;% Accuracy), und ein feinabgestimmtes T5-Modell erzeugt den Kontext, den die Schlagzeile weglässt.</span> <a href="https://github.com/row56/headlinecontext"><span lang="en">Code and report</span><span lang="de">Code und Report</span></a></p>
   </div>
  </div>
 </section>
@@ -210,9 +189,9 @@ iframe.spf{display:block;width:100%;height:352px;border:0;border-radius:12px;mar
   <div class="mgrid">
    <img class="ph" src="img/piano.jpg" width="1080" height="1080" alt="Robert Wienröder playing a grand piano on stage" loading="lazy">
    <div>
-    <p><span lang="en">With Still In The Woods and Leléka I made five records and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both, wrote many of the arrangements and managed Still In The Woods.</span><span lang="de">Mit Still In The Woods und Leléka habe ich fünf Platten aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist, habe viele Arrangements geschrieben und Still In The Woods gemanagt.</span></p>
+    <p><span lang="en">With Still In The Woods and Leléka I made several records and played over 200 concerts across Europe. Leléka plays Ukrainian folk songs as jazz. Still In The Woods is somewhere between neo-soul, jazz and indie. I played piano in both, wrote many of the arrangements and managed Still In The Woods.</span><span lang="de">Mit Still In The Woods und Leléka habe ich mehrere Platten aufgenommen und über 200 Konzerte in ganz Europa gespielt. Leléka spielt ukrainische Volkslieder als Jazz. Still In The Woods ist irgendwo zwischen Neo-Soul, Jazz und Indie. Ich war in beiden Pianist, habe viele Arrangements geschrieben und Still In The Woods gemanagt.</span></p>
    <ul class="prizes">
-    <li><b><span lang="en">Emmy nomination, 2021</span><span lang="de">Emmy-Nominierung, 2021</span></b><span lang="en">Outstanding Original Music and Lyrics for "I Can't Remember Love" from The Queen's Gambit, written with Anna Hauss and William Horberg.</span><span lang="de">Outstanding Original Music and Lyrics für „I Can't Remember Love“ aus The Queen's Gambit, geschrieben mit Anna Hauss und William Horberg.</span></li>
+    <li><b><span lang="en">Emmy nomination, 2021</span><span lang="de">Emmy-Nominierung, 2021</span></b><span lang="en">Outstanding Original Music and Lyrics for "I Can't Remember Love" from The Queen's Gambit, written with Anna Hauss and William Horberg</span><span lang="de">Outstanding Original Music and Lyrics für „I Can't Remember Love“ aus The Queen's Gambit, geschrieben mit Anna Hauss und William Horberg</span></li>
     <li class="sm"><b>European Burghausen Young Jazz Prize, 2018</b> <span lang="en">with Leléka</span><span lang="de">mit Leléka</span></li>
     <li class="sm"><b>Creole Global Music Contest, 2017</b> <span lang="en">with Leléka</span><span lang="de">mit Leléka</span></li>
    </ul>
@@ -235,7 +214,7 @@ iframe.spf{display:block;width:100%;height:352px;border:0;border-radius:12px;mar
   <button class="morev" type="button" aria-expanded="false"><span lang="en">Show 4 more</span><span lang="de">4 weitere zeigen</span></button>
   <h3 class="vh"><span lang="en">Music videos</span><span lang="de">Musikvideos</span></h3>
   <div class="vids">
-   <div class="vid"><a class="v" data-id="aFXqRYyAMGE" style="background-image:url(img/v/aFXqRYyAMGE.jpg)" href="https://www.youtube.com/watch?v=aFXqRYyAMGE" aria-label="I Can't Remember Love"><i></i></a><p><strong class="vt">I Can't Remember Love</strong><b><span lang="en">The Queen's Gambit (Netflix).</span><span lang="de">The Queen's Gambit (Netflix).</span></b> 3 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
+   <div class="vid"><a class="v" data-id="aFXqRYyAMGE" style="background-image:url(img/v/aFXqRYyAMGE.jpg)" href="https://www.youtube.com/watch?v=aFXqRYyAMGE" aria-label="I Can't Remember Love"><i></i></a><p><strong class="vt">I Can't Remember Love</strong><b><span lang="en">The Queen's Gambit (Netflix). Studio recording, audio only.</span><span lang="de">The Queen's Gambit (Netflix). Studioaufnahme, nur Audio.</span></b> 3 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
    <div class="vid"><a class="v" data-id="13MbpNV1ya0" style="background-image:url(img/v/13MbpNV1ya0.jpg)" href="https://www.youtube.com/watch?v=13MbpNV1ya0" aria-label="Still In The Woods: Forget"><i></i></a><p><strong class="vt">Still In The Woods: Forget</strong><b><span lang="en">Studio recording, audio only.</span><span lang="de">Studioaufnahme, nur Audio.</span></b> 6 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
    <div class="vid"><a class="v" data-id="d2GcK6gjD-s" style="background-image:url(img/v/d2GcK6gjD-s.jpg)" href="https://www.youtube.com/watch?v=d2GcK6gjD-s" aria-label="Still In The Woods: Rootless Tree"><i></i></a><p><strong class="vt">Still In The Woods: Rootless Tree</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
    <div class="vid"><a class="v" data-id="dQU4P8zCWX8" style="background-image:url(img/v/dQU4P8zCWX8.jpg)" href="https://www.youtube.com/watch?v=dQU4P8zCWX8" aria-label="Still In The Woods: Fountain"><i></i></a><p><strong class="vt">Still In The Woods: Fountain</strong><b><span lang="en">Official video.</span><span lang="de">Offizielles Video.</span></b> 4 <span lang="en">min.</span><span lang="de">Min.</span></p></div>
@@ -283,6 +262,7 @@ iframe.spf{display:block;width:100%;height:352px;border:0;border-radius:12px;mar
   <div class="soc">
    <a href="https://github.com/row56">GitHub</a>
    <a href="https://tinyurl.com/linkedinrobertwienroeder">LinkedIn</a>
+   <a href="Robert_Wienroeder_CV.pdf">CV (PDF)</a>
   </div>
   <div class="legal"><span>© 2026 <span lang="en">Robert Wienroeder</span><span lang="de">Robert Wienröder</span></span><a href="impressum.html"><span lang="en">Legal notice and privacy</span><span lang="de">Impressum und Datenschutz</span></a></div>
  </div>
