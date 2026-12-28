@@ -112,9 +112,8 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#0c0c0c;border:1px s
    <a class="btn alt" href="https://row56.github.io/cannotesalonebejazzy/">All audio examples</a>
    <a class="btn alt" href="https://github.com/row56/cannotesalonebejazzy">Code</a>
   </div>
-  <p class="sum">A melody model with a learned jazz axis: move a melody along it and it gets more or less jazzy.</p>
-  <p>A melodic VAE trained on jazz and classical melodies: monophonic, 16th grid, no harmony, no swing, no sound. After training I take the difference between the jazz and classical centroids in the latent space and use it as a jazz axis. Moving a melody along that axis and decoding it makes it more or less jazzy.</p>
-  <p>The first model separated jazz and classical at AUC 0.99, but it was mostly separating transcribed performances from sheet music. So the final model is trained on both formats for both genres. Held-out jazz melodies land on the jazz side in both formats, and the further a melody moves toward jazz, the more syncopation and out-of-scale notes it gets.</p>
+  <h3>Abstract</h3>
+  <p>What is jazz? Most people would say it is improvisation, it lives in the moment, and it cannot be fully captured on paper. This study asks if there is still anything about jazziness that a model can learn, and that listeners are also able to distinguish. For that purpose, a melodic Variational Autoencoder (VAE) is trained on 4-bar melody tokens from classical music and jazz melody datasets. From this latent space, a jazz axis is extracted that can be used to increase or decrease the “jazziness” of a melody. A first model gave high separability (AUC 0.99) but was reading input format rather than genre; to remove this shortcut, we balance both formats for both genres in the training data. The resulting axis shows only slightly lower separability (AUC 0.89) while putting jazz samples reliably on the jazz side, no matter if the source is lead sheets or live performances. We find that the axis tracks syncopation and chromaticism rather than note density. In a blind and order-randomised pilot, the author, a professional jazz musician, identified the jazzier of two steered versions of the same melody in 17 of 18 cases; a larger listening study is in preparation.</p>
  </div>
 </section>
 </main>
