@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio, Robert Wienroeder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='2' y='10' width='5' height='2' fill='%23f3efe8'/%3E%3Crect x='6' y='6' width='5' height='2' fill='%23d2323f'/%3E%3Crect x='10' y='3' width='4' height='2' fill='%23f3efe8'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--ink:#f3efe8;--mute:#9d978d;--line:#2a2a2a;--hot:#d2323f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#000;color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}.in{max-width:1080px;margin:0 auto}
+.top{padding-top:18px;padding-bottom:0}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:12px 0;font-weight:550}.nav a:hover{text-decoration:underline}
+.nav .sp{flex:1}
+h1{font-size:clamp(42px,6.6vw,80px);line-height:.96;font-weight:700;font-stretch:68%;margin:clamp(22px,3.4vw,40px) 0 0;letter-spacing:.01em}
+.who{font-size:clamp(18px,1.9vw,23px);margin:12px 0 0}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;font-stretch:68%;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;font-stretch:85%;margin:0 0 10px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--hot)}
+.meta{color:var(--mute);font-size:15px;margin-bottom:22px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0c0c0c;border:1px solid var(--line);border-radius:6px}
+.sum{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin:0 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#000;text-decoration:none;font-weight:600;font-size:15px}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid #f3efe866}
+.tracks{list-style:none;margin:26px 0 36px;padding:0;border-bottom:1px solid var(--line)}
+.tracks li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.tracks li:first-child{border-top-color:var(--ink)}
+.tracks button{align-self:start;font:inherit;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;min-height:44px;border-radius:99px;border:1.5px solid #f3efe866;background:none;color:var(--ink);cursor:pointer}
+.tracks button:hover{background:#4a131b;border-color:#6b2029}
+.tracks b{display:block;font-weight:700;font-stretch:85%;font-size:19px}
+.tracks p{margin:0;font-size:16px;color:#cfc9be}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
+.people{list-style:none;margin:0 0 20px;padding:0;font-size:16px}
+.people li{padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.people span{color:var(--mute)}
+.line{border-top:1px solid var(--line)}
+.foot{background:#4a131b}.foot a{text-decoration-color:#f3efe888}
+.soc{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600}.soc a{padding:10px 0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="in">
+  <nav class="nav" aria-label="Main">
+   <a href="#music">Music</a>
+   <a href="#technical">Technical project</a>
+   <span class="sp"></span>
+   <a href="../">robert-wienroeder.de</a>
+  </nav>
+  <h1>Portfolio</h1>
+  <p class="who">Robert Wienroeder</p>
+ </div>
+</header>
+
+<main>
+<section class="band" id="music">
+ <div class="in">
+  <h2>Still In The Woods</h2>
+  <p class="meta">Music, 10 min.</p>
+  <video id="musicvideo" controls preload="none" playsinline poster="music.jpg" src="music.mp4"></video>
+
+  <ol class="tracks">
+   <li><button type="button" data-t="0" aria-label="Play We Look Away">0:00</button><div><b>"We Look Away" (keys solo, excerpt)</b><p>Livestream concert, 2020. Unreleased song. Music composed by Robert Wienroeder, lyrics and vocal melody by Anna Hauss, arrangement by Still In The Woods. The solo is improvised.</p></div></li>
+   <li><button type="button" data-t="101" aria-label="Play Long Run">1:41</button><div><b>"Long Run"</b><p>Live at Leverkusener Jazztage, 2021. Unreleased song. Music composed by Robert Wienroeder, lyrics and co-written melody by Anna Hauss, arrangement by Still In The Woods.</p></div></li>
+   <li><button type="button" data-t="391" aria-label="Play Positions">6:31</button><div><b>"Positions" (shortened)</b><p>Recorded and released 2019 on the album "Flying Waves", music video 2021. Music composed by Robert Wienroeder, lyrics and vocal melody by Anna Hauss, arrangement by Still In The Woods.</p></div></li>
+  </ol>
+
+  <div class="two">
+   <div>
+    <p class="sum">Three pieces by my band Still In The Woods, in which I played keys, wrote most of the music, organized and managed concerts and produced studio recordings.</p>
+    <p>Founded 2015, active until 2024. Wrote around 50 original songs, 35 of which were officially released on 2 albums, 2 EPs and one single. Concerts across Germany and in 10 countries like England, Belgium, Ukraine or Russia, and at festivals like Fusion Festival, Burg Herzberg Festival or Leverkusener Jazztage.</p>
+    <p>The first performance was a livestream benefit concert during the pandemic in Leipzig, Germany, in 2020 for a sea rescue organization, where we played a lot of different songs that we had written over the years. The full concert can be found <a href="https://www.youtube.com/watch?v=ZXUh4fzcmCE">here</a>.</p>
+    <p>The second performance was a concert at Leverkusener Jazztage in Leverkusen, Germany, in 2021, which followed from our participation in the final round of a jazz ensemble contest in 2020. The full concert can be found <a href="https://www.youtube.com/watch?v=0GsRz4L1jCE">here</a>.</p>
+    <p>The third part of the video features one of the songs that we developed in the summer of 2018, when we brought equipment and instruments including an upright piano in a small boat to a small island in Finland and composed, recorded and produced a lot of songs there (documented <a href="https://www.youtube.com/watch?v=smVezVKx9yA">here</a>) and released in 2019 as our second studio album "Flying Waves" (full album <a href="https://www.youtube.com/playlist?list=OLAK5uy_n6Xc32U__tSiqzym6VTD7_K_2A7cvd0QU">here</a>).</p>
+    <p>More listening examples on the latest release, the EP <a href="https://open.spotify.com/album/4SoS9L9kPz5MfHOgmXjT0C">"What's Next?"</a></p>
+   </div>
+   <div>
+    <h3>Band members</h3>
+    <ul class="people">
+     <li>Anna Hauss <span>vocals</span></li>
+     <li>Robert Wienroeder <span>keys</span></li>
+     <li>Raphael Seidel <span>bass</span></li>
+     <li>Hermann Spannenberger <span>drums</span></li>
+    </ul>
+    <h3>Guest musician on "Positions"</h3>
+    <ul class="people">
+     <li>Fabian Hentschel <span>guitar</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="technical">
+ <div class="in">
+  <h2>Can Notes Alone Be Jazzy?</h2>
+  <p class="meta">Technical project, 3 min. ISMIR 2026, Late-Breaking Demo, single author</p>
+  <video controls preload="none" playsinline poster="technical.jpg" src="technical.mp4"></video>
+  <div class="links">
+   <a class="btn" href="https://github.com/row56/cannotesalonebejazzy/blob/main/Wienroeder_CanNotesAloneBeJazzy.pdf">Paper (PDF)</a>
+   <a class="btn" href="../#top">Demo</a>
+   <a class="btn alt" href="https://row56.github.io/cannotesalonebejazzy/">All audio examples</a>
+   <a class="btn alt" href="https://github.com/row56/cannotesalonebejazzy">Code</a>
+  </div>
+  <p class="sum">A melody model with a learned jazz axis: move a melody along it and it gets more or less jazzy.</p>
+  <p>A melodic VAE trained on jazz and classical melodies: monophonic, 16th grid, no harmony, no swing, no sound. After training I take the difference between the jazz and classical centroids in the latent space and use it as a jazz axis. Moving a melody along that axis and decoding it makes it more or less jazzy.</p>
+  <p>The first model separated jazz and classical at AUC 0.99, but it was mostly separating transcribed performances from sheet music. So the final model is trained on both formats for both genres. Held-out jazz melodies land on the jazz side in both formats, and the further a melody moves toward jazz, the more syncopation and out-of-scale notes it gets.</p>
+ </div>
+</section>
+</main>
+
+<footer class="band foot">
+ <div class="in">
+  <div class="soc">
+   <a href="mailto:kontakt@robert-wienroeder.de">kontakt@robert-wienroeder.de</a>
+   <a href="https://github.com/row56">GitHub</a>
+   <a href="../Robert_Wienroeder_CV.pdf">CV (PDF)</a>
+   <a href="../impressum.html">Legal notice and privacy</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const video=document.getElementById('musicvideo');
+document.querySelectorAll('[data-t]').forEach(button=>button.addEventListener('click',()=>{
+ const start=Number(button.dataset.t);
+ const jump=()=>{video.currentTime=start};
+ if(video.readyState>0)jump();else video.addEventListener('loadedmetadata',jump,{once:true});
+ video.play();
+ video.scrollIntoView({block:'center'});
+}));
+}
+</script>
+</body>
+</html>
